@@ -2,12 +2,13 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const path = require("path");
-const connectDB=require("./config/db");
-const authRoutes=require("./routes/authRoutes");
-
+const connectDB = require("./config/db");
+const authRoutes = require("./routes/authRoutes");
+const incomeRoutes = require("./routes/incomeRoutes");
+const expenseRoutes = require("./routes/expenseRoutes");
+const dashboardRoutes = require("./routes/dashboardRoutes");
 const app = express();
-
-// Middleware
+// Middleware hai 
 app.use(
   cors({
     origin: process.env.CLIENT_URL || "*",
@@ -16,29 +17,15 @@ app.use(
   })
 );
 app.use(express.json());
-
-// Simple test route
-app.get("/", (req, res) => {
-  res.send("✅ Server is running!");
-});
-
-// Example registration route
-app.post("/register", (req, res) => {
-  const { name, email, password } = req.body;
-
-  if (!name || !email || !password) {
-    return res.status(400).json({ message: "All fields are required" });
-  }
-
-  // For now just respond back (later you can save to DB)
-  
-});
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+// app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 connectDB();
 app.use("/api/v1/auth", authRoutes);
-
-
-// Start server
+app.use("/api/v1/income", incomeRoutes);
+app.use("/api/v1/expense", expenseRoutes);
+app.use("/api/v1/dashboard", dashboardRoutes);
+app.get("/", (req, res) => res.send("Server is running!"));
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
-  console.log(`🚀 Server running on http://localhost:${PORT}`);
+  console.log(` Server running on http://localhost:${PORT}`);
 });

@@ -2,13 +2,14 @@ const mongoose = require("mongoose");
 
 const connectDB = async () => {
   try {
-    // Just pass the URI, options are optional in Driver 4+
-    const conn = await mongoose.connect(process.env.MONGO_URI);
+    const conn = await mongoose.connect(process.env.MONGO_URI, {
+      dbName: "expenseTracker", // ✅ exactly match Atlas db name
+    });
 
     console.log(`✅ MongoDB Connected: ${conn.connection.host}`);
   } catch (err) {
-    console.error("❌ Error connecting to MongoDB:", err);
-    process.exit(1); 
+    console.error("❌ Error connecting to MongoDB:", err.message);
+    process.exit(1);
   }
 };
 
